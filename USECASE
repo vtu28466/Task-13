@@ -1,0 +1,27 @@
+import re
+
+input_file = "data.txt"
+output_file = "cleaned_data.txt"
+
+email_pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+phone_pattern = r'\b(?:\+91[- ]?)?[6-9]\d{9}\b'   # Valid Indian 10-digit phone numbers, optional +91
+
+emails = set()
+phones = set()
+
+with open(input_file, "r") as file:
+    text = file.read()
+
+emails.update(re.findall(email_pattern, text))
+phones.update(re.findall(phone_pattern, text))
+
+with open(output_file, "w") as file:
+    file.write("Extracted Emails:\n")
+    for email in sorted(emails):
+        file.write(email + "\n")
+
+    file.write("\nExtracted Phone Numbers:\n")
+    for phone in sorted(phones):
+        file.write(phone + "\n")
+
+print("✅ Extraction complete! Cleaned data saved to", output_file)
